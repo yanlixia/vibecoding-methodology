@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vibecoding Kickoff"
+  short_description: "Implementation gate for verifiable delivery"
+  default_prompt: "Use $vibecoding-kickoff to turn this request into a verifiable delivery contract before implementation."
