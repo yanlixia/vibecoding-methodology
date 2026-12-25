@@ -49,7 +49,12 @@ class SkillPackageTests(unittest.TestCase):
         for path in SKILL_ROOT.rglob("*"):
             if not path.is_file():
                 continue
-            text = path.read_text(encoding="utf-8")
+            if path.name == ".DS_Store" or "__pycache__" in path.parts:
+                continue
+            try:
+                text = path.read_text(encoding="utf-8")
+            except UnicodeDecodeError as exc:
+                self.fail(f"Unexpected binary file in skill package: {path} ({exc})")
             self.assertNotIn("/Users/", text, msg=str(path))
             self.assertNotIn("ghp_", text, msg=str(path))
             self.assertNotIn("glpat-", text, msg=str(path))
